@@ -32,6 +32,9 @@ mgd_catalog_assert(str_contains($main, 'Setup::tools('), 'MGD Tools vom Baukaste
 mgd_catalog_assert(!str_contains($bootstrap, 'add_menu_page') && !str_contains($bootstrap, 'add_submenu_page'), 'Kein eigenes Menü');
 // kein Knopf, der auf die eigene Seite zeigt
 mgd_catalog_assert(!str_contains((string) file_get_contents($runtime . '/includes/class-mgd-share-admin.php'), 'Funktionen konfigurieren'), 'Kein Selbst-Link');
+// Abnahme 2.5.2: Vorschautext + Handybreite
+$css = (string) file_get_contents($runtime . '/assets/admin.css');
+mgd_catalog_assert(!str_contains($css, 'mgd-sa-preview__dummy{margin:0 0 4px;color:inherit') && str_contains($css, 'grid-template-columns:minmax(0,1fr)}'), 'Vorschau lesbar, Spalten schrumpfen');
 // Farben: kein Gold/Blau mehr in eigenen Dateien
 foreach (array('assets/admin.css', 'assets/share.css', 'assets/mgd-plugin-icon.svg', 'assets/mgd-details-banner.svg', 'templates/admin-settings.php') as $f) { mgd_catalog_assert(!preg_match('/#(d6b36b|203e36|1d4ed8|2271b1)/i', (string) file_get_contents($runtime . '/' . $f)), 'Alte Farbe in ' . $f); }
 // X/Twitter und TikTok dürfen nie als Ziel auftauchen

@@ -22,9 +22,11 @@
 .mgd-sa input[type=checkbox]:checked::before{filter:brightness(0)}
 
 /* WP Zeug im Dunkeln lesbar */
+.mgd-sa input.regular-text{width:100%;max-width:25em;min-height:40px;padding:6px 10px;border:1px solid var(--mgd-ui-border-strong,#8f8f8f);border-radius:8px}
+.mgd-sa code{overflow-wrap:anywhere;white-space:normal}
 .mgd-sa .description{color:var(--mgd-ui-text-muted,#555)}
 .mgd-sa code{background:var(--sa-soft);color:var(--sa-ink)}
-.mgd-sa input.regular-text{background:var(--sa-bg);color:var(--sa-ink);border-color:var(--sa-line)}
+.mgd-sa input.regular-text{background:var(--sa-bg);color:var(--sa-ink)}
 .mgd-sa .widefat,.mgd-sa .widefat.striped>tbody>tr{background:var(--sa-bg);border-color:var(--sa-line)}
 .mgd-sa .widefat th,.mgd-sa .widefat td{color:var(--sa-ink);border-color:var(--sa-line)}
 .mgd-sa .widefat.striped>tbody>:nth-child(odd){background:var(--sa-soft)}
@@ -67,7 +69,11 @@
 .mgd-sa-preview__bg button.is-active{background:var(--sa-hi);color:#fff}
 .mgd-sa-preview__stage{margin-top:14px;padding:22px 18px;border-radius:10px;background:#fbfbfb;color:#222;border:1px solid #eee;transition:background-color .2s,color .2s}
 .mgd-sa-preview__stage.is-dark{background:#111;color:#e8e8e8;border-color:#111}
-.mgd-sa-preview__dummy{margin:0 0 4px;color:inherit;opacity:.7}
+/* Vorschautext fest, sonst im Dunkeln hell auf weiss */
+.mgd-sa .mgd-sa-preview__stage p.mgd-sa-preview__dummy{margin:0 0 4px;color:#555}
+.mgd-sa .mgd-sa-preview__stage.is-dark p.mgd-sa-preview__dummy{color:#c4c4c4}
 .mgd-sa-preview__stage .mgd-share{margin:12px 0 0}
 
-@media (max-width:1100px){.mgd-sa-grid{grid-template-columns:1fr}.mgd-sa-side{position:static;order:-1}}
+/* Handy: Spalten dürfen schrumpfen */
+.mgd-sa-main,.mgd-sa-side{min-width:0}
+@media (max-width:1100px){.mgd-sa-grid{grid-template-columns:minmax(0,1fr)}.mgd-sa-side{position:static;order:-1}}
