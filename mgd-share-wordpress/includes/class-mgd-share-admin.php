@@ -28,7 +28,7 @@ final class MGD_Share_Admin {
 
     private function dashboard(): void {
         $plugins = $this->scanner->scan();
-        ?><div class="wrap"><h1>MGD Share Dashboard</h1>
+        ?><div class="mgd-sa mgd-sa-card mgd-ui-card">
         <p>MGD Share lädt keine Social-Media-Skripte und setzt selbst keine Cookies. Externe Plattformen werden ausschließlich nach einem Klick geöffnet.</p>
         <h2>Datenschutz-Check</h2><ul class="ul-disc"><?php foreach ( $this->scanner->guidance() as $item ) : ?><li><?php echo esc_html( $item ); ?></li><?php endforeach; ?></ul>
         <h2>Erkannte Datenschutz-Plugins</h2>

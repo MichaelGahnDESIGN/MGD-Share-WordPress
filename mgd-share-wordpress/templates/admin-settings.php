@@ -11,8 +11,7 @@ $presets = array(
 );
 $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
 ?>
-<div class="wrap mgd-sa">
-    <h1>MGD Share Einstellungen</h1>
+<div class="mgd-sa">
     <?php if ( isset( $_GET['updated'] ) ) : // phpcs:ignore -- nur Anzeige ?><div class="notice notice-success is-dismissible"><p>Gespeichert.</p></div><?php endif; ?>
 
     <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" id="mgd-sa-form">
@@ -28,7 +27,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
 
         <div class="mgd-sa-grid">
             <div class="mgd-sa-main">
-                <section class="mgd-sa-card">
+                <section class="mgd-sa-card mgd-ui-card">
                     <h2>Wo erscheint die Leiste?</h2>
                     <label class="mgd-sa-switch"><input type="checkbox" name="enabled" value="1" <?php checked( $s['enabled'] ); ?>><span>Share-Leiste anzeigen</span></label>
                     <h3>Im Inhalt</h3>
@@ -44,7 +43,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                     </div>
                 </section>
 
-                <section class="mgd-sa-card">
+                <section class="mgd-sa-card mgd-ui-card">
                     <h2>Buttons und Reihenfolge</h2>
                     <p class="description">Haken setzen = Button an. Mit dem Griff ziehen = Reihenfolge ändern. Externe Plattformen öffnen sich erst beim Klick.</p>
                     <ul class="mgd-sa-networks" id="mgd-sa-networks">
@@ -65,7 +64,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                     </ul>
                 </section>
 
-                <section class="mgd-sa-card">
+                <section class="mgd-sa-card mgd-ui-card">
                     <h2>Aussehen</h2>
                     <h3>Form</h3><?php MGD_Share_Admin::choice( 'shape', $s ); ?>
                     <h3>Stil</h3><?php MGD_Share_Admin::choice( 'variant', $s ); ?>
@@ -76,7 +75,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                     <h3>Ausrichtung</h3><?php MGD_Share_Admin::choice( 'align', $s ); ?>
                 </section>
 
-                <section class="mgd-sa-card">
+                <section class="mgd-sa-card mgd-ui-card">
                     <h2>Farben</h2>
                     <?php MGD_Share_Admin::choice( 'color_mode', $s ); ?>
                     <h3><label for="mgd-sa-accent">Akzentfarbe</label></h3>
@@ -89,17 +88,17 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                     <p class="description">Die Akzentfarbe gilt für „Eine Akzentfarbe“ und für die Box. Die Schriftfarbe auf gefüllten Buttons wird automatisch hell oder dunkel gewählt, damit sie lesbar bleibt.</p>
                 </section>
 
-                <section class="mgd-sa-card">
+                <section class="mgd-sa-card mgd-ui-card">
                     <h2>Beschriftung</h2>
                     <label class="mgd-sa-switch"><input type="checkbox" name="show_label" value="1" <?php checked( $s['show_label'] ); ?>><span>Text vor den Buttons zeigen</span></label>
                     <p><input id="mgd-sa-label" class="regular-text" name="label" value="<?php echo esc_attr( $s['label'] ); ?>" aria-label="Text vor den Buttons"></p>
                 </section>
 
-                <?php submit_button( 'Einstellungen speichern' ); ?>
+                <p><button type="submit" class="mgd-ui-btn mgd-ui-btn--primary">Einstellungen speichern</button></p>
             </div>
 
             <aside class="mgd-sa-side">
-                <div class="mgd-sa-card mgd-sa-preview">
+                <div class="mgd-sa-card mgd-ui-card mgd-sa-preview">
                     <div class="mgd-sa-preview__head">
                         <h2>Live-Vorschau</h2>
                         <div class="mgd-sa-preview__bg" role="group" aria-label="Hintergrund der Vorschau">
@@ -112,7 +111,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                         <?php echo $this->renderer->preview( $s ); // phpcs:ignore -- Template escaped selbst ?>
                     </div>
                 </div>
-                <div class="mgd-sa-card">
+                <div class="mgd-sa-card mgd-ui-card">
                     <h2>Shortcode</h2>
                     <p>Überall einsetzbar, auch im Block-Editor und in Page Buildern:</p>
                     <p><code>[mgd_share]</code></p>

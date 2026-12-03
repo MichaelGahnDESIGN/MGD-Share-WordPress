@@ -20,6 +20,11 @@ MGD Share bringt einen Share-Button mit **Link kopieren**, System-Teilen, E-Mail
 
 > **Status:** Erste Testversion. Die Datenschutz-Hinweise sind technische Orientierung für DE und EU und ersetzen keine Rechtsberatung.
 
+## Neu in 2.5.2
+
+- Die Einstellungsseite sieht aus wie alle MGD-Seiten. Oben rechts stellst du Automatisch, Hell oder Dunkel ein.
+- Die Farben sind Schwarz, Weiß und Rot. Eine selbst gewählte Farbe deiner Knöpfe bleibt.
+
 ## Funktionen
 
 | Bereich | Enthalten |

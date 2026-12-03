@@ -1,22 +1,22 @@
 /* MGD Share Einstellungen - Admin Layout */
-.mgd-sa{--sa-line:#ddd;--sa-ink:#1a1a1a;--sa-soft:#f6f6f6;--sa-hi:#c8161a;max-width:1400px}
+.mgd-sa{--sa-line:var(--mgd-ui-border,#ddd);--sa-ink:var(--mgd-ui-text,#1a1a1a);--sa-soft:var(--mgd-ui-surface,#f6f6f6);--sa-bg:var(--mgd-ui-bg,#fff);--sa-hi:#c8161a;max-width:1400px}
 .mgd-sa-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:20px;align-items:start;margin-top:16px}
 .mgd-sa-side{position:sticky;top:46px;display:grid;gap:16px}
-.mgd-sa-card{background:#fff;border:1px solid var(--sa-line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.mgd-sa-card{margin:0 0 16px}
 .mgd-sa-side .mgd-sa-card{margin:0}
 .mgd-sa-card h2{margin:0 0 12px;font-size:16px}
-.mgd-sa-card h3{margin:18px 0 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.mgd-sa-card h3{margin:18px 0 8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--sa-ink)}
 
 /* Schnellstart Vorlagen */
-.mgd-sa-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px 16px;background:#f6f6f6;border:1px solid var(--sa-line);border-radius:12px}
+.mgd-sa-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px 16px;background:var(--sa-soft);border:1px solid var(--sa-line);border-radius:12px}
 .mgd-sa-presets__title{font-weight:600;margin-right:4px}
 .mgd-sa-presets .button{border-radius:999px}
 
 /* WP-Knöpfe auf MGD Rot */
 .mgd-sa .button-primary,.mgd-sa .button-primary:hover,.mgd-sa .button-primary:focus{background:var(--sa-hi);border-color:var(--sa-hi);color:#fff}
 .mgd-sa .button-primary:hover{filter:brightness(.9)}
-.mgd-sa .button:not(.button-primary){border-color:#8f8f8f;color:#1a1a1a;background:#fff}
-.mgd-sa .button-link,.mgd-sa a{color:#a31215}
+.mgd-sa .button:not(.button-primary){border-color:#8f8f8f;color:var(--sa-ink);background:var(--sa-bg)}
+.mgd-sa .button-link{color:var(--sa-ink)}
 .mgd-sa input:focus{border-color:var(--sa-hi);box-shadow:0 0 0 1px var(--sa-hi)}
 .mgd-sa input[type=checkbox]{accent-color:var(--sa-hi)}
 .mgd-sa input[type=checkbox]:checked::before{filter:brightness(0)}
@@ -35,7 +35,7 @@
 
 /* Netzwerk-Liste */
 .mgd-sa-networks{margin:12px 0 0;display:grid;gap:6px}
-.mgd-sa-network{display:flex;align-items:center;gap:10px;margin:0;padding:6px 10px;background:#fff;border:1px solid var(--sa-line);border-radius:10px}
+.mgd-sa-network{display:flex;align-items:center;gap:10px;margin:0;padding:6px 10px;background:var(--sa-bg);border:1px solid var(--sa-line);border-radius:10px}
 .mgd-sa-network.ui-sortable-helper{box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
 .mgd-sa-network.ui-sortable-placeholder{visibility:visible!important;background:var(--sa-soft);border-style:dashed}
 .mgd-sa-network__grip{cursor:grab;color:#8f8f8f}
@@ -43,11 +43,11 @@
 .mgd-sa-network__icon{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff}
 .mgd-sa-network__icon svg{width:17px;height:17px}
 .mgd-sa-network:has(input:not(:checked)) .mgd-sa-network__icon{filter:grayscale(1);opacity:.45}
-.mgd-sa-network__move .button-link{padding:4px 6px;text-decoration:none;color:#555}
+.mgd-sa-network__move .button-link{padding:4px 6px;text-decoration:none;color:var(--sa-ink)}
 
 /* Farben */
 .mgd-sa-color{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.mgd-sa-color input[type=color]{width:52px;height:36px;padding:2px;border:1px solid var(--sa-line);border-radius:8px;background:#fff;cursor:pointer}
+.mgd-sa-color input[type=color]{width:52px;height:36px;padding:2px;border:1px solid var(--sa-line);border-radius:8px;background:var(--sa-bg);cursor:pointer}
 .mgd-sa-swatch{width:28px;height:28px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--sa-line);cursor:pointer}
 .mgd-sa-swatch:hover,.mgd-sa-swatch:focus-visible{box-shadow:0 0 0 2px var(--sa-hi)}
 
@@ -55,8 +55,8 @@
 .mgd-sa-preview__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mgd-sa-preview__head h2{margin:0}
 .mgd-sa-preview__bg{display:inline-flex;border:1px solid var(--sa-line);border-radius:999px;overflow:hidden}
-.mgd-sa-preview__bg button{border:0;background:#fff;padding:4px 12px;cursor:pointer}
-.mgd-sa-preview__bg button.is-active{background:var(--sa-ink);color:#fff}
+.mgd-sa-preview__bg button{border:0;background:var(--sa-bg);color:var(--sa-ink);padding:4px 12px;cursor:pointer}
+.mgd-sa-preview__bg button.is-active{background:var(--sa-hi);color:#fff}
 .mgd-sa-preview__stage{margin-top:14px;padding:22px 18px;border-radius:10px;background:#fbfbfb;color:#222;border:1px solid #eee;transition:background-color .2s,color .2s}
 .mgd-sa-preview__stage.is-dark{background:#111;color:#e8e8e8;border-color:#111}
 .mgd-sa-preview__dummy{margin:0 0 4px;color:inherit;opacity:.7}
