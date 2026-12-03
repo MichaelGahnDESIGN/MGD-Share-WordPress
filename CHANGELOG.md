@@ -4,7 +4,7 @@ Hier steht, was sich in jeder Version geändert hat.
 
 ## [2.5.2] - 2026-12-03
 
-- Einstellungsseite im gleichen Rahmen wie alle MGD-Seiten, mit Hell/Dunkel (Baukasten 1.22.1).
+- Einstellungsseite im gleichen Rahmen wie alle MGD-Seiten, mit Hell/Dunkel (Baukasten 1.22.2, auch im Dunkel-Modus lesbar).
 - Farben nur noch Schwarz, Weiß und Rot (Einstellungsseite, Standardfarbe der Knöpfe, Plugin-Symbol). Eine selbst gewählte Farbe bleibt. Die Markenfarben der Dienste (zum Beispiel WhatsApp-Grün) bleiben.
 - Knopf entfernt, der nur auf dieselbe Seite zeigte.
 

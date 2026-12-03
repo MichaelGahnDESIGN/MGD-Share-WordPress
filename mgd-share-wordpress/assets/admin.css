@@ -21,6 +21,14 @@
 .mgd-sa input[type=checkbox]{accent-color:var(--sa-hi)}
 .mgd-sa input[type=checkbox]:checked::before{filter:brightness(0)}
 
+/* WP Zeug im Dunkeln lesbar */
+.mgd-sa .description{color:var(--mgd-ui-text-muted,#555)}
+.mgd-sa code{background:var(--sa-soft);color:var(--sa-ink)}
+.mgd-sa input.regular-text{background:var(--sa-bg);color:var(--sa-ink);border-color:var(--sa-line)}
+.mgd-sa .widefat,.mgd-sa .widefat.striped>tbody>tr{background:var(--sa-bg);border-color:var(--sa-line)}
+.mgd-sa .widefat th,.mgd-sa .widefat td{color:var(--sa-ink);border-color:var(--sa-line)}
+.mgd-sa .widefat.striped>tbody>:nth-child(odd){background:var(--sa-soft)}
+
 /* Kachel-Auswahl */
 .mgd-sa-choices{display:flex;flex-wrap:wrap;gap:6px}
 .mgd-sa-choice{position:relative}
