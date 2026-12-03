@@ -1,5 +1,5 @@
 /* MGD Share Leiste - alle Looks über Klassen + CSS-Variablen */
-.mgd-share{--c:var(--mgd-share-accent,#1d4ed8);--on:var(--mgd-share-on,#fff);--h:2.75rem;--fs:.95rem;--r:.6em;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1.5rem 0;box-sizing:border-box}
+.mgd-share{--c:var(--mgd-share-accent,#c8161a);--on:var(--mgd-share-on,#fff);--h:2.75rem;--fs:.95rem;--r:.6em;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin:1.5rem 0;box-sizing:border-box}
 .mgd-share *,.mgd-share *::before,.mgd-share *::after{box-sizing:border-box}
 .mgd-share [hidden]{display:none!important}
 .mgd-share__label{font-weight:700;line-height:1.2}
@@ -8,7 +8,7 @@
 
 /* Farben: Akzent / Marke / schlicht */
 .mgd-share--color-mode-brand .mgd-share__button{--c:var(--mgd-share-brand);--on:var(--mgd-share-brand-on,#fff)}
-.mgd-share--color-mode-mono{--c:#3f4652;--on:#fff}
+.mgd-share--color-mode-mono{--c:#444;--on:#fff}
 
 /* Größen */
 .mgd-share--size-s{--h:2.25rem;--fs:.85rem}
@@ -67,7 +67,7 @@
 @media (max-width:781px){
 .mgd-share--floating:not(.mgd-share--mobile-bar){display:none}
 /* Handy-Leiste unten */
-.mgd-share--mobile-bar{display:flex;top:auto;left:0;right:0;bottom:0;flex-direction:row;transform:none;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));background:var(--mgd-share-bar-bg,#fff);color:inherit;box-shadow:0 -8px 24px -8px rgba(15,23,42,.35)}
+.mgd-share--mobile-bar{display:flex;top:auto;left:0;right:0;bottom:0;flex-direction:row;transform:none;padding:.5rem .75rem calc(.5rem + env(safe-area-inset-bottom));background:var(--mgd-share-bar-bg,#fff);color:inherit;box-shadow:0 -8px 24px -8px rgba(0,0,0,.35)}
 .mgd-share--mobile-bar .mgd-share__actions{flex:1;flex-direction:row;flex-wrap:nowrap;overflow-x:auto}
 .mgd-share--mobile-bar .mgd-share__button{flex:1 0 var(--h);width:auto}
 }

@@ -2,6 +2,11 @@
 
 Hier steht, was sich in jeder Version geändert hat.
 
+## Noch nicht veröffentlicht
+
+- Farben nur noch Schwarz, Weiß und Rot (Einstellungsseite, Standardfarbe der Knöpfe, Plugin-Symbol). Eine selbst gewählte Farbe bleibt. Die Markenfarben der Dienste (zum Beispiel WhatsApp-Grün) bleiben.
+- Knopf entfernt, der nur auf dieselbe Seite zeigte.
+
 ## [2.5.1] - 2026-12-03
 
 - Eigene Primärfarbe aus MGD Tools jetzt auch auf Knöpfen, Schildern und Links, im Dunkel-Modus automatisch gut lesbar.

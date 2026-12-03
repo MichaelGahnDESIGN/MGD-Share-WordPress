@@ -40,7 +40,7 @@ final class MGD_Share_Options {
             'networks' => self::DEFAULT_NETWORKS,
             'label' => 'Teilen',
             'show_label' => true,
-            'accent' => '#1d4ed8',
+            'accent' => '#c8161a',
             'mobile_bar' => false,
             'placement' => 'none',
         );
@@ -106,7 +106,7 @@ final class MGD_Share_Options {
             $lin[] = $c <= 0.03928 ? $c / 12.92 : ( ( $c + 0.055 ) / 1.055 ) ** 2.4;
         }
         $lum = 0.2126 * $lin[0] + 0.7152 * $lin[1] + 0.0722 * $lin[2];
-        return $lum > 0.4 ? '#111827' : '#ffffff';
+        return $lum > 0.4 ? '#111111' : '#ffffff';
     }
 
     /** CSS-Klassen für die Leiste, gleiche Logik wie admin.js. */

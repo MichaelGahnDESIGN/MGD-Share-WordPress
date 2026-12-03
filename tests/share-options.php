@@ -25,7 +25,7 @@ check($min['container'] === 'plain' && $min['shape'] === 'rounded', 'Minimal wir
 $bad = MGD_Share_Options::sanitize(array('shape' => 'blob', 'networks' => array('x', 'twitter', 'whatsapp', 'copy', 'whatsapp'), 'accent' => 'red', 'label' => '<b>Hi</b>', 'floating' => 'left'));
 check($bad['shape'] === 'rounded', 'Unbekannte Form fällt auf Standard');
 check($bad['networks'] === array('whatsapp', 'copy'), 'X raus, doppelt raus, Reihenfolge bleibt');
-check($bad['accent'] === '#1d4ed8', 'Ungültige Farbe fällt auf Standard');
+check($bad['accent'] === '#c8161a', 'Ungültige Farbe fällt auf Standard');
 check($bad['label'] === 'Hi' && $bad['floating'] === 'left', 'Text gesäubert, gültige Werte bleiben');
 
 // Shortcode: Komma-Liste + Bool-Strings über gespeicherte Werte
@@ -34,8 +34,8 @@ check($sc['networks'] === array('telegram', 'print') && $sc['show_label'] === fa
 
 // Kontrast
 check(MGD_Share_Options::on_color('#1d4ed8') === '#ffffff', 'Dunkles Blau bekommt weiße Schrift');
-check(MGD_Share_Options::on_color('#fde047') === '#111827', 'Gelb bekommt dunkle Schrift');
-check(MGD_Share_Options::on_color('#fff') === '#111827', 'Kurzform geht');
+check(MGD_Share_Options::on_color('#fde047') === '#111111', 'Gelb bekommt dunkle Schrift');
+check(MGD_Share_Options::on_color('#fff') === '#111111', 'Kurzform geht');
 
 // Klassen + Icons
 check(str_contains(MGD_Share_Options::classes($s), 'mgd-share--color-mode-accent'), 'Klassen gebaut');

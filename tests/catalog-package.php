@@ -30,6 +30,10 @@ foreach (glob($runtime . '/includes/*.php') as $file) { $bootstrap .= file_get_c
 // ab 0.2.0: Weitere Plugins über den Baukasten, alter GitHub-Updater nicht mehr angemeldet
 mgd_catalog_assert(str_contains($main, 'Setup::tools('), 'MGD Tools vom Baukasten');
 mgd_catalog_assert(!str_contains($bootstrap, 'add_menu_page') && !str_contains($bootstrap, 'add_submenu_page'), 'Kein eigenes Menü');
+// kein Knopf, der auf die eigene Seite zeigt
+mgd_catalog_assert(!str_contains((string) file_get_contents($runtime . '/includes/class-mgd-share-admin.php'), 'Funktionen konfigurieren'), 'Kein Selbst-Link');
+// Farben: kein Gold/Blau mehr in eigenen Dateien
+foreach (array('assets/admin.css', 'assets/share.css', 'assets/mgd-plugin-icon.svg', 'assets/mgd-details-banner.svg', 'templates/admin-settings.php') as $f) { mgd_catalog_assert(!preg_match('/#(d6b36b|203e36|1d4ed8|2271b1)/i', (string) file_get_contents($runtime . '/' . $f)), 'Alte Farbe in ' . $f); }
 // X/Twitter und TikTok dürfen nie als Ziel auftauchen
 foreach (glob($runtime . '/{includes,templates,assets}/*.{php,js}', GLOB_BRACE) as $file) { mgd_catalog_assert(!preg_match("/'x'|x\\.com|twitter|tiktok/i", (string) preg_replace('#//.*#', '', file_get_contents($file))), 'Kein X/TikTok in ' . basename($file)); }
 // Installieren meldet der Baukasten selbst an (Setup::boot > catalogAuto, ab Pro 6a64577)

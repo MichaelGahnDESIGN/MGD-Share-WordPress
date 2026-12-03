@@ -34,7 +34,7 @@ final class MGD_Share_Admin {
         <h2>Erkannte Datenschutz-Plugins</h2>
         <?php if ( ! $plugins ) : ?><p>Kein bekanntes Datenschutz-Plugin erkannt. Das ist kein Fehler, aber prüfe die Datenschutzerklärung vor Veröffentlichung.</p><?php else : ?><table class="widefat striped"><thead><tr><th>Plugin</th><th>Status</th><th>Integration</th></tr></thead><tbody><?php foreach ( $plugins as $plugin ) : ?><tr><td><?php echo esc_html( $plugin['name'] ); ?></td><td><?php echo $plugin['active'] ? 'Aktiv' : 'Installiert, nicht aktiv'; ?></td><td>Keine Änderung erforderlich: MGD Share lädt vor dem Klick keine Drittanbieter-Ressourcen.</td></tr><?php endforeach; ?></tbody></table><?php endif; ?>
         <p><strong>Hinweis:</strong> Das Dashboard bietet technische Orientierung und ersetzt keine Rechtsberatung. Fremde Plugin-Einstellungen werden nicht automatisch verändert, weil deren rechtliche Bedeutung und Datenstruktur installationsabhängig sind.</p>
-        <p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=mgd-share-settings' ) ); ?>">Darstellung und Funktionen konfigurieren</a></p></div><?php
+        </div><?php
     }
 
     public function settings_page(): void {

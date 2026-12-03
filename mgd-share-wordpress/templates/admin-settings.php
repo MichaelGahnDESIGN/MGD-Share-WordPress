@@ -9,7 +9,7 @@ $presets = array(
     'minimal' => array( 'name' => 'Minimal', 'v' => array( 'shape' => 'rounded', 'variant' => 'ghost', 'color_mode' => 'mono', 'display' => 'icon', 'container' => 'plain', 'hover' => 'none', 'size' => 's' ) ),
     'kraeftig' => array( 'name' => 'Kräftig eckig', 'v' => array( 'shape' => 'square', 'variant' => 'solid', 'color_mode' => 'accent', 'display' => 'icon-text', 'container' => 'card', 'hover' => 'lift', 'size' => 'l' ) ),
 );
-$swatches = array( '#1d4ed8', '#c8161a', '#0f766e', '#7c3aed', '#ea580c', '#db2777', '#111827' );
+$swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
 ?>
 <div class="wrap mgd-sa">
     <h1>MGD Share Einstellungen</h1>
