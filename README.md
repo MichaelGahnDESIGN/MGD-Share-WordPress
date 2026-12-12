@@ -20,6 +20,10 @@ MGD Share bringt einen Share-Button mit **Link kopieren**, System-Teilen, E-Mail
 
 > **Status:** Erste Testversion. Die Datenschutz-Hinweise sind technische Orientierung für DE und EU und ersetzen keine Rechtsberatung.
 
+## Neu in 2.5.3
+
+- Unter Dashboard > Aktualisierungen gibt es jetzt den Kasten "MGD Tools". Dort suchst du mit einem Klick nach neuen MGD-Versionen und trägst deine Seite im Lizenzsystem ein.
+
 ## Neu in 2.5.2
 
 - Die Einstellungsseite sieht aus wie alle MGD-Seiten. Oben rechts stellst du Automatisch, Hell oder Dunkel ein.
