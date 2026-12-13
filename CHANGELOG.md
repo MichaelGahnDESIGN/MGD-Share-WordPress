@@ -2,6 +2,10 @@
 
 Hier steht, was sich in jeder Version geändert hat.
 
+## [2.5.7] - 2026-12-13
+
+- Behoben: Der Knopf Exportieren auf der Seite Konfiguration lädt jetzt die Datei. Baukasten 1.26.1.
+
 ## [2.5.6] - 2026-12-13
 
 - Neu: Unter MGD Tools gibt es jetzt die Seite "Konfiguration". Du kannst deine Share-Einstellungen als Datei sichern und wieder einspielen. Vor dem Einspielen siehst du, was sich ändert, und kannst jede Änderung einzeln annehmen. Der alte Stand wird als Snapshot gesichert (die letzten 10). Lizenzschlüssel und Zugangsdaten sind nie in der Datei.
