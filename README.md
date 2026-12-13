@@ -20,6 +20,11 @@ MGD Share bringt einen Share-Button mit **Link kopieren**, System-Teilen, E-Mail
 
 > **Status:** Erste Testversion. Die Datenschutz-Hinweise sind technische Orientierung für DE und EU und ersetzen keine Rechtsberatung.
 
+## Neu in 2.5.4
+
+- MGD Tools hat ein neues Design: Das Menü ist in Gruppen aufgeteilt, die Lizenz-Seite zeigt oben "Dein Stand" und darunter, was freigeschaltet ist.
+- "Pro buchen" siehst du nur noch ohne Pro. Mit Pro gibt es "Konto verwalten".
+
 ## Neu in 2.5.3
 
 - Unter Dashboard > Aktualisierungen gibt es jetzt den Kasten "MGD Tools". Dort suchst du mit einem Klick nach neuen MGD-Versionen und trägst deine Seite im Lizenzsystem ein.
