@@ -1,0 +1,87 @@
+# Datenschutz: MGD Share für WordPress
+
+**Entwurf, bitte anwaltlich prüfen lassen.**
+
+Stand: Code vom 13.12.2026 (Version 2.5.7, eingebauter MGD-Baukasten 1.26.1).
+Hier steht nur, was im Programmcode zu sehen ist. Was die Server der Gegenseite mit den Daten machen, ist nicht geprüft.
+
+## 1. Kurz gesagt
+
+- Besucher: MGD Share zeigt Teilen-Knöpfe. Beim Laden der Seite geht nichts an fremde Dienste. Erst ein Klick öffnet den gewählten Dienst.
+- MGD Share selbst setzt keine Cookies und speichert keine Besucherdaten.
+- Verwaltung: Der eingebaute Baukasten verbindet sich mit `theme.michael-gahn.de` (Updates, Meldung der Installation, Liste weiterer Plugins). Die Meldung der Installation ist **von Anfang an eingeschaltet**.
+
+## 2. Teilen-Knöpfe (Besucher der Website)
+
+Nach einem Klick öffnet sich ein neuer Tab. Dabei wird an den Dienst übergeben: Adresse und Titel des Beitrags, bei Pinterest zusätzlich die Adresse des Beitragsbilds. Der Dienst sieht außerdem die IP-Adresse und Browser-Daten des Besuchers, wie bei jedem Seitenaufruf. Welche Knöpfe es gibt, stellt der Betreiber ein.
+
+| Knopf | Ziel |
+|---|---|
+| WhatsApp | `wa.me` |
+| LinkedIn | `www.linkedin.com` |
+| Facebook | `www.facebook.com` |
+| Telegram | `t.me` |
+| Pinterest | `pinterest.com` |
+| Reddit | `www.reddit.com` |
+| Xing | `www.xing.com` |
+| Bluesky | `bsky.app` |
+| Threads | `www.threads.net` |
+| E-Mail | öffnet das Mailprogramm des Besuchers |
+| Link kopieren, Drucken, System-Teilen | bleibt auf dem Gerät bzw. läuft über Browser und Betriebssystem |
+
+## 3. Was gespeichert wird
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| Option `mgd_share_settings` | Einstellungen | bleibt stehen (keine Löschroutine für diese Option gefunden) |
+
+## 4. Eingebauter MGD-Baukasten (gilt für die Verwaltung)
+
+### 4.1 Verbindungen
+
+Bei jeder Verbindung sieht die Gegenseite technisch die IP-Adresse deines Webservers.
+
+| Wann | Ziel | Was wird gesendet |
+|---|---|---|
+| Meldung der Installation und Update-Prüfung. Eingeschaltet, solange du sie nicht abschaltest. Höchstens einmal am Tag im Verwaltungsbereich, außerdem bei der Update-Suche | `https://theme.michael-gahn.de/api/v1/updates/mgd-share-wordpress.json` | zufällige Installations-ID, Plattform (`wordpress`), Domain der Website, Plugin-Version, nach der ersten Meldung ein Installations-Schlüssel, Kennung `MGDInstallClient` |
+| Update-Prüfung bei abgeschalteter Meldung oder bei Ausfall | `https://theme.michael-gahn.de/plugin-updates/mgd-share-wordpress.json` | keine Angaben zur Website, nur die Kennung des Programms |
+| Meldung abschalten oder Plugin löschen | `https://theme.michael-gahn.de/api/v1/installs` | Löschauftrag mit Produktname, Installations-ID und Schlüssel |
+| Update installieren | `github.com` (Release-Datei, ggf. Weiterleitung zum GitHub-Dateiserver) | Standard-Kennung von WordPress (enthält üblicherweise WordPress-Version und Adresse der Website) |
+| Liste "Weitere Plugins" (MGD Tools, Zwischenspeicher 15 Minuten) | `https://theme.michael-gahn.de/api/v1/recommendations/wordpress.json` | keine Angaben zur Website, nur Kennung `MGDKit` mit Plattform |
+| Bilder zur Liste | `https://theme.michael-gahn.de/uploads/catalog/` | Dein Server holt die Bilder und speichert Kopien. Der Browser lädt nur diese Kopien. Standard-Kennung von WordPress |
+| Klick auf "Installieren" in der Liste | `https://theme.michael-gahn.de/api/v1/updates/<produkt>.json`, danach `github.com` | Standard-Kennung von WordPress |
+| Konto-Status. Nur wenn schon ein Installations-Schlüssel da ist, beim Öffnen von MGD Tools bzw. der Update-Seite | `https://theme.michael-gahn.de/api/connect/status` | Produktname, Installations-ID, Schlüssel |
+| Konto verbinden oder trennen (nur auf Klick) | `https://theme.michael-gahn.de/api/connect/...`, danach öffnet sich `theme.michael-gahn.de/app/verbinden` im Browser | Produktname, Installations-ID, Schlüssel, Einmal-Code. Zum Nachweis der Domain ruft die Gegenseite kurz deine Website auf |
+
+Die Meldung schaltest du unter MGD Tools mit dem Schalter "Installation bei Michael Gahn DESIGN melden" ab.
+Laut Kommentar im Code werden Einträge auf dem Server nach 12 Monaten ohne Meldung gelöscht (nicht geprüft).
+
+### 4.2 Speicherung in deiner WordPress-Datenbank
+
+| Ort | Inhalt | Beim Löschen des Plugins |
+|---|---|---|
+| `mgd_install_mgd_share_wordpress` | Schalter, Installations-ID, Schlüssel, Zeit der letzten Meldung | wird gelöscht |
+| `mgd_kit_upd_ok_...`, `mgd_kit_upd_fail_...`, `mgd_kit_ver_...`, `mgd_kit_cleanup_...`, `mgd_kit_rec_...` | Zeitpunkte, Versionsstand, Zwischenspeicher der Plugin-Liste | wird gelöscht |
+| kurzlebige Zwischenspeicher (Transients) | Update-Daten, Hinweise, Konto-Status (10 Minuten), Prüfwort (5 Minuten) | laufen von selbst ab |
+| `mgd_kit_config_snaps_mgd_share_wordpress` | Sicherungsstände der Einstellungen | bleibt stehen |
+| `mgd_tools_accent`, `mgd_tools_colors`, `mgd_tools_license`, `mgd_tools_moved_seen` | gemeinsame Einstellungen aller MGD-Plugins | bleibt stehen |
+| Benutzer-Felder `mgd_tools_colors_recent`, `mgd_tools_notice_hidden` | zuletzt benutzte Farben, Zeitpunkt "Hinweis ausgeblendet" | bleibt stehen |
+| Ordner `uploads/mgd-kit-catalog` | Kopien der Katalog-Bilder | bleibt stehen (alte Bilder werden nach 14 Tagen aufgeräumt) |
+
+## 5. Cookies und Browser-Speicher
+
+- Website-Besucher: MGD Share nutzt keine Cookies und keinen Browser-Speicher.
+- Nur im Verwaltungsbereich: `localStorage` mit dem Eintrag `mgd-mode` (helle oder dunkle Ansicht), als Ersatz auch `mgd-color` (Farbwahl). Die normalen Anmelde-Cookies von WordPress stammen nicht von diesem Plugin.
+
+## 6. Nicht geprüft
+
+- Speicherdauer und Verwendung der Daten auf `theme.michael-gahn.de` und bei GitHub.
+- Ob ein Vertrag zur Auftragsverarbeitung nötig ist.
+- Was die sozialen Netzwerke nach einem Klick tun.
+
+## 7. Textbaustein für deine Datenschutzerklärung
+
+> **Teilen-Funktion**
+> Verantwortlich: [Name und Anschrift]
+> Auf unserer Website kannst du Beiträge über Teilen-Knöpfe weitergeben. Beim bloßen Besuch der Seite werden dadurch keine Daten an soziale Netzwerke übertragen und keine Cookies gesetzt. Erst wenn du auf einen Knopf klickst, öffnet sich der gewählte Dienst. Er erhält die Adresse und den Titel des Beitrags (gegebenenfalls das Beitragsbild) sowie deine IP-Adresse und Browser-Daten. Für die weitere Verarbeitung ist der jeweilige Anbieter verantwortlich; es gilt dessen Datenschutzerklärung. Dabei können Daten in Länder außerhalb der EU gelangen.
+> Rechtsgrundlage: [bitte prüfen lassen, zum Beispiel Art. 6 Abs. 1 Buchst. a oder f DSGVO].
