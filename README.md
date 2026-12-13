@@ -20,6 +20,10 @@ MGD Share bringt einen Share-Button mit **Link kopieren**, System-Teilen, E-Mail
 
 > **Status:** Erste Testversion. Die Datenschutz-Hinweise sind technische Orientierung für DE und EU und ersetzen keine Rechtsberatung.
 
+## Neu in 2.5.6
+
+- Neue Seite **MGD Tools > Konfiguration**: Einstellungen als Datei sichern, wieder einspielen (mit Vorschau, jede Änderung einzeln annehmen) und per Snapshot zurückgehen. Lizenzschlüssel und Zugangsdaten sind nie in der Datei.
+
 ## Neu in 2.5.5
 
 - Ist der Lizenzserver nicht erreichbar, bleibt Pro jetzt 7 Tage an. Danach läuft das Plugin mit den Free-Funktionen weiter.

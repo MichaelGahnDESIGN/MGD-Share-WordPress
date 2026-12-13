@@ -3,7 +3,7 @@
  * Plugin Name: MGD Share
  * Plugin URI: https://theme.michael-gahn.de/plugins/plugin-share-wordpress
  * Description: Datenschutzfreundliche Teilen-Leiste für Beiträge und Seiten, ohne Tracker.
- * Version: 2.5.5
+ * Version: 2.5.6
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Michael Gahn DESIGN
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MGD_SHARE_VERSION', '2.5.5' );
+define( 'MGD_SHARE_VERSION', '2.5.6' );
 define( 'MGD_SHARE_FILE', __FILE__ );
 define( 'MGD_SHARE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MGD_SHARE_URL', plugin_dir_url( __FILE__ ) );
@@ -56,3 +56,7 @@ Setup::tools( __FILE__, 'mgd-share-wordpress', 'wordpress', MGD_SHARE_VERSION, '
     'settings' => array( 'page' => 'mgd-share-settings', 'legacy' => array( 'mgd-share', 'mgd-share-plugins' ), 'title' => 'Share', 'frame' => true, 'intro' => 'Hier stellst du MGD Share ein.', 'cap' => 'manage_options', 'render' => static function (): void { MGD_Share_Plugin::$admin?->page(); } ),
     'license'  => false,
 ) );
+
+// Konfig sichern (Export/Import/Snapshots) unter MGD Tools - Katalog > config/optionen.json
+Setup::config( 'mgd-share-wordpress', 'MGD Share', 'wordpress', MGD_SHARE_VERSION, MGD_SHARE_DIR . 'config/optionen.json', 'mgd_share_settings', null,
+    static function ( array $werte ): ?array { return MGD_Share_Options::sanitize( $werte ); } );

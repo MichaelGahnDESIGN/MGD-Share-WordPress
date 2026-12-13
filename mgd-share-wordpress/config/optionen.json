@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "product": "mgd-share-wordpress",
+  "options": [
+    {
+      "id": "enabled",
+      "type": "bool",
+      "default": true,
+      "exportable": true
+    },
+    {
+      "id": "placement",
+      "type": "enum",
+      "enum": [
+        "none",
+        "before-content",
+        "after-content",
+        "both"
+      ],
+      "default": "none",
+      "exportable": true
+    },
+    {
+      "id": "shape",
+      "type": "enum",
+      "enum": [
+        "rounded",
+        "square",
+        "pill",
+        "circle"
+      ],
+      "default": "rounded",
+      "exportable": true
+    },
+    {
+      "id": "variant",
+      "type": "enum",
+      "enum": [
+        "solid",
+        "outline",
+        "soft",
+        "ghost"
+      ],
+      "default": "solid",
+      "exportable": true
+    },
+    {
+      "id": "color_mode",
+      "type": "enum",
+      "enum": [
+        "accent",
+        "brand",
+        "mono"
+      ],
+      "default": "accent",
+      "exportable": true
+    },
+    {
+      "id": "size",
+      "type": "enum",
+      "enum": [
+        "m",
+        "s",
+        "l"
+      ],
+      "default": "m",
+      "exportable": true
+    },
+    {
+      "id": "display",
+      "type": "enum",
+      "enum": [
+        "icon-text",
+        "icon",
+        "text"
+      ],
+      "default": "icon-text",
+      "exportable": true
+    },
+    {
+      "id": "align",
+      "type": "enum",
+      "enum": [
+        "left",
+        "center",
+        "right",
+        "spread"
+      ],
+      "default": "left",
+      "exportable": true
+    },
+    {
+      "id": "hover",
+      "type": "enum",
+      "enum": [
+        "lift",
+        "grow",
+        "glow",
+        "none"
+      ],
+      "default": "lift",
+      "exportable": true
+    },
+    {
+      "id": "container",
+      "type": "enum",
+      "enum": [
+        "card",
+        "plain"
+      ],
+      "default": "card",
+      "exportable": true
+    },
+    {
+      "id": "floating",
+      "type": "enum",
+      "enum": [
+        "off",
+        "left",
+        "right"
+      ],
+      "default": "off",
+      "exportable": true
+    },
+    {
+      "id": "networks",
+      "type": "set",
+      "enum": [
+        "copy",
+        "native",
+        "email",
+        "whatsapp",
+        "linkedin",
+        "facebook",
+        "telegram",
+        "pinterest",
+        "reddit",
+        "xing",
+        "bluesky",
+        "threads",
+        "print"
+      ],
+      "default": [
+        "copy",
+        "native",
+        "email",
+        "whatsapp",
+        "linkedin"
+      ],
+      "exportable": true
+    },
+    {
+      "id": "label",
+      "type": "string",
+      "default": "Teilen",
+      "maxLength": 60,
+      "exportable": true
+    },
+    {
+      "id": "show_label",
+      "type": "bool",
+      "default": true,
+      "exportable": true
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "default": "#c8161a",
+      "exportable": true
+    },
+    {
+      "id": "mobile_bar",
+      "type": "bool",
+      "default": false,
+      "exportable": true
+    }
+  ]
+}
