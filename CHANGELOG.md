@@ -2,6 +2,10 @@
 
 Hier steht, was sich in jeder Version geändert hat.
 
+## [2.5.8] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [2.5.7] - 2026-12-13
 
 - Behoben: Der Knopf Exportieren auf der Seite Konfiguration lädt jetzt die Datei. Baukasten 1.26.1.
