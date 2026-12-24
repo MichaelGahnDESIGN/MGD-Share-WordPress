@@ -1,6 +1,6 @@
 {
   "runtime": "mgd-share-wordpress",
   "main": "mgd-share-wordpress.php",
-  "version": "2.5.8",
+  "version": "2.5.9",
   "slug": "mgd-share-wordpress"
 }
