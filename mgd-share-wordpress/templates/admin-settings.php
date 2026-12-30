@@ -119,7 +119,7 @@ $swatches = array( '#c8161a', '#8f0f12', '#111111', '#444444', '#6b6b6b' );
                     <p><code>[mgd_share shape="pill" color_mode="brand" networks="whatsapp,email,copy"]</code></p>
                     <p class="description">Möglich: shape, variant, color_mode, size, display, align, hover, container, accent, label, show_label, networks.</p>
                 </div>
-                <p><a href="<?php echo esc_url( \Mgd\Share\Kit\Platform\WordPress\Tools::url() ); ?>">Info, Updates und Installation melden</a></p>
+                <p><a href="<?php echo esc_url( \Mgd\Share\Kit\Platform\WordPress\Tools::url() ); ?>">Info und automatische Updates</a></p>
             </aside>
         </div>
     </form>
